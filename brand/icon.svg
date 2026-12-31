@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F4AA8"/>
+      <stop offset="1" stop-color="#012D7C"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE6F8"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.22"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <g clip-path="url(#tile)" stroke-linecap="round">
+    <!-- far half of the ring, behind everything -->
+    <path d="M182 708 A330 74 0 0 1 842 708" fill="none" stroke="#6FA2FF" stroke-width="22" opacity="0.45"/>
+    <!-- panels turning away on either side -->
+    <path d="M168 352 L318 300 L318 716 L168 676 Z" fill="url(#side)"/>
+    <path d="M856 352 L706 300 L706 716 L856 676 Z" fill="url(#side)"/>
+    <!-- near half of the ring -->
+    <path d="M182 708 A330 74 0 0 0 842 708" fill="none" stroke="#6FA2FF" stroke-width="26"/>
+    <!-- the focused window, at the front -->
+    <rect x="352" y="250" width="320" height="500" rx="32" fill="url(#hero)"/>
+  </g>
+</svg>

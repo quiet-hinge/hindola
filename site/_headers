@@ -1,0 +1,17 @@
+# Cloudflare Pages response headers.
+
+# The pages.dev addresses (project and each deployment) serve the same files
+# as hindola.app; keep them out of search results so hindola.app is the one address.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Everywhere: send no referrer to other sites, can't be framed, and load
+# only this site's own files (no third-party scripts, fonts or trackers).
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'

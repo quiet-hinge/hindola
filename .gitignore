@@ -1,0 +1,10 @@
+.build/
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+dist/
+.DS_Store
+*.xcodeproj/
+sim-report/
+.wrangler/

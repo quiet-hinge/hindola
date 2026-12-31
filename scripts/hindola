@@ -1,0 +1,12 @@
+#!/bin/sh
+# Command-line control for Hindola. Usage:
+#   hindola focusLeft | moveRight | cycleWidth | overview | ...   (any action id)
+#   hindola project "Morning desk"
+#   hindola settings
+set -e
+case "$1" in
+  ""|-h|--help) sed -n '2,5p' "$0" | sed 's/^# //'; exit 0 ;;
+  project) shift; name=$(printf %s "$*" | python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.stdin.read()))'); open -g "hindola://project/$name" ;;
+  settings) open "hindola://settings" ;;
+  *) open -g "hindola://action/$1" ;;
+esac

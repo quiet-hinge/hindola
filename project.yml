@@ -1,0 +1,60 @@
+name: Hindola
+options:
+  bundleIdPrefix: com.avisekdas
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+packages:
+  HindolaCore:
+    path: Packages/HindolaCore
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0  # pinned: each release builds against a known updater
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: 4QXWG8PZ6T
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "5"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+targets:
+  Hindola:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - path: Resources
+    dependencies:
+      - package: HindolaCore
+        product: HindolaCore
+      - package: HindolaCore
+        product: HindolaEngine
+      - package: Sparkle
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Hindola
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        # Updates for direct sales (Sparkle). Set the feed before release.
+        SUFeedURL: $(HINDOLA_APPCAST_URL)
+        SUPublicEDKey: $(HINDOLA_SPARKLE_PUBLIC_KEY)
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "© 2026 AR Das"
+        CFBundleURLTypes:
+          - CFBundleURLName: com.avisekdas.hindola
+            CFBundleURLSchemes: [hindola]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.avisekdas.hindola
+        PRODUCT_NAME: Hindola
+        HINDOLA_APPCAST_URL: https://hindola.app/updates/appcast.xml
+        HINDOLA_SPARKLE_PUBLIC_KEY: z9fbMDcrYsUosO/VWDrF4TXQCVGHpx/2FplPCtmLo64=
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+      configs:
+        Release:
+          ONLY_ACTIVE_ARCH: NO
